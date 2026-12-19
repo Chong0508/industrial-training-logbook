@@ -25,11 +25,6 @@
       "title": "Introduction and orientation",
       "activities": "Write what you did this week here.",
       "outcomes": "Introduction to the company, department and workplace, and initial exposure to software testing activities."
-    },
-    "2": {
-      "title": "MPI Tester and software familiarisation",
-      "activities": "Write what you did this week here.",
-      "outcomes": "Learning the MPI Tester, ParTest and MultiUploaderV5, with initial troubleshooting experience."
     }
   },
   "summary": {
