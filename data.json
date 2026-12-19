@@ -22,9 +22,9 @@
   "end": "2027-03-22",
   "weeks": {
     "1": {
-      "title": "Introduction and orientation",
       "activities": "Write what you did this week here.",
-      "outcomes": "Introduction to the company, department and workplace, and initial exposure to software testing activities."
+      "outcomes": "Introduction to the company, department and workplace, and initial exposure to software testing activities.",
+      "photo": 1797678995517
     }
   },
   "summary": {
