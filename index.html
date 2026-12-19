@@ -1,63 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Industrial Training Logbook - Week 1</title>
-  <link rel="stylesheet" href="logbook-style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Training Logbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="config.js"></script>
 </head>
 <body>
 
-  <article class="page">
-    <div class="topbar"></div>
+<header><div class="wrap head">
+  <div class="brand"><span class="logo">TL</span><div><b>Industrial Training Logbook</b><small>Session 2026/2027</small></div></div>
+  <nav class="tabs">
+    <button class="tab on" data-page="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+    <button class="tab" data-page="weekly"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></svg>Weekly Logbook</button>
+    <button class="tab" data-page="summary"><svg viewBox="0 0 24 24"><path d="M9 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 3h6v4H9zM9 13l2 2 4-4"/></svg>Training Summary</button>
+  </nav>
+  <div class="acts">
+    <button class="act act-print" data-page="print"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Print</button>
+    <button class="act act-stu" id="stuBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Student login</span></button>
+    <button class="act act-sup" id="supBtn" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Supervisor login</span></button>
+  </div>
+</div></header>
 
-    <header class="page-header">
-      <div class="brand">
-        <span class="brand-mark">✦</span>
-        Industrial Training Logbook
-      </div>
+<main class="wrap">
 
-      <div class="page-heading">
-        <div>
-          <h1 class="page-title">Week 1</h1>
-          <div class="page-dates">21 September 2026 — 25 September 2026</div>
-        </div>
-      </div>
-    </header>
+<section class="page on" id="home">
+  <div class="hero"><p>Industrial Training 2026/2027</p><h1 id="hName"></h1><div class="meta" id="hMeta"></div></div>
+  <div class="card editbar" id="homeBar" hidden><p>Editing as student. Changes appear on the live logbook after saving.</p><div class="btnrow"><span class="msg" id="homeMsg" role="status"></span><button class="btn" id="homeSave" type="button">Save changes</button></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Personal information</h2><dl id="personal"></dl></div>
+    <div class="card"><h2>Company</h2><dl id="company"></dl></div>
+  </div>
+  <div class="card"><h2>Training duration</h2><div class="dur" id="duration"></div></div>
+</section>
 
-    <main class="page-content">
-      <section>
-        <div class="section-heading">
-          <span class="section-number">01</span>
-          <h2 class="section-title">Weekly Activities</h2>
-        </div>
+<section class="page" id="weekly">
+  <div class="weekly">
+    <aside class="rail"><h3><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Select a week<span id="railCount"></span></h3><div class="list" id="list"></div></aside>
+    <div id="weekView"></div>
+  </div>
+</section>
 
-        <div class="activities">
-          <p>During my first week at Coherent Malaysia Sdn. Bhd., I was introduced to the company, department, colleagues, and working environment. I attended an orientation session covering the company background, policies, workplace procedures, and industrial training guidelines. I also toured the premises and collected the required personal protective equipment, including a smock and safety shoes.</p>
+<section class="page" id="summary">
+  <div class="card editbar" id="sumBar" hidden><p>Editing as student. Changes appear on the live logbook after saving.</p><div class="btnrow"><span class="msg" id="sumMsg" role="status"></span><button class="btn" id="sumSave" type="button">Save changes</button></div></div>
+  <div class="card"><h2>Overview of the training</h2><div id="oSummary"></div></div>
+  <div class="card"><h2>Skills gained</h2><div id="oSkills"></div></div>
+  <div class="card"><h2>Challenges and how I handled them</h2><div id="oChallenges"></div></div>
+  <div class="card"><h2>Conclusion</h2><div id="oConclusion"></div></div>
+  <div class="card"><h2>Supervisor comment</h2><div id="oComment"></div></div>
+  <div class="card" id="finalSig"></div>
+</section>
 
-          <p>I reviewed documentation on the company intranet and attended a Software Team meeting to learn how the team discusses and monitors ongoing projects. I also studied the source code of MultiUploaderV5, an application developed by the department, to gain an initial understanding of its structure and functionality. In addition, I consulted my supervisor and completed the required industrial training documentation.</p>
+<section class="page" id="print">
+  <div class="card">
+    <h2>Print or save as PDF</h2>
+    <p>Choose the weeks to print. Each week starts on a new page and includes the supervisor signature.</p>
+    <div class="prow">
+      <div><label for="pFrom">From week</label><select id="pFrom"></select></div>
+      <div><label for="pTo">To week</label><select id="pTo"></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="pExtra" checked> Include cover page and training summary</label>
+    <button class="btn" id="pGo">Print / Save as PDF</button>
+    <p class="note">In the print window, choose "Save as PDF" as the destination to get a file you can upload.</p>
+  </div>
+</section>
 
-          <p>Later in the week, I visited the production line to learn about the setup and operation of the software tester. I reviewed its related documentation, observed the testing procedures, and gained practical exposure to the production environment. I also assisted in identifying and troubleshooting errors encountered during tester operation.</p>
-        </div>
-      </section>
+</main>
+<dialog id="loginDlg">
+  <form id="loginForm" autocomplete="off">
+    <h2 id="lTitle">Supervisor login</h2>
+    <div class="field"><label for="lPass">Passphrase</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+    <p class="msg" id="lMsg" role="status"></p>
+    <div class="dlgbtns"><button class="btn ghost" type="button" id="lCancel">Cancel</button><button class="btn" type="submit">Log in</button></div>
+  </form>
+</dialog>
+<div id="printArea"></div>
 
-      <section class="reflection">
-        <div class="section-heading">
-          <span class="section-number">02</span>
-          <h2 class="section-title">Weekly Reflection</h2>
-        </div>
-        <p>This week gave me a valuable introduction to the company and its working environment. Reviewing MultiUploaderV5 helped me become familiar with an existing application, while observing and assisting with the production-line tester provided practical exposure to industrial testing. These experiences helped me understand how software development and testing knowledge are applied in a real workplace.</p>
-      </section>
-    </main>
 
-    <footer class="page-footer">
-      <div>
-        <div class="company-name">Coherent Malaysia Sdn. Bhd.</div>
-        <div>Test and Development Team (Driver Development)</div>
-      </div>
-      <div class="footer-label">Industrial Training · 2026</div>
-    </footer>
-  </article>
-
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sign.js"></script>
+<script src="js/github.js"></script>
+<script src="js/login.js"></script>
 </body>
 </html>

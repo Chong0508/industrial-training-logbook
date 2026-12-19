@@ -1,0 +1,8 @@
+# Local only: used once on your own computer to make config.js. The live site does not need it.
+setup.html
+
+# Computer clutter
+.DS_Store
+Thumbs.db
+*.local
+node_modules/
