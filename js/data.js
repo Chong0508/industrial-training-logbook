@@ -1,3 +1,4 @@
+/* ===== EDIT YOUR CONTENT HERE ===== */
 const DATA = {
   personal: {
     "Full name": "Your full name",
