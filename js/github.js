@@ -117,7 +117,7 @@ async function ghDel(path, message){
     body: JSON.stringify({message, sha, branch: GH.branch})});
   if(!r.ok) throw new Error("GitHub error " + r.status);
 }
-const imgPath = (n, old) => `images/${old ? "clean/" : ""}image-${pad2(n)}.png`;
+const imgPath = (n, old) => `images/${old ? "clean/" : ""}${sigFile(n)}`;
 async function probe(){   // which entries already have a signature on the live site
   const res = await Promise.all(Array.from({length: FINAL}, (_, i) =>
     fetch(IMG_BASE + imgPath(i + 1), {method:"HEAD", cache:"no-store"}).then(r => r.ok).catch(() => false)));

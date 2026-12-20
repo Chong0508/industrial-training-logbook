@@ -11,11 +11,12 @@ let role = "", token = "";   // role: "supervisor" or "student" once logged in
 const isSup = () => role === "supervisor", isStu = () => role === "student";
 const local = {};             // n -> signature image just saved in this browser (shown before the site rebuilds)
 const resign = new Set(), notice = {};
+const sigFile = n => n === FINAL ? "image-final.png" : `image-${pad2(n)}.png`;  
 const isSigned = n => !!(local[n] || ver[n]);
 const sigSrc = n => {
   if(local[n]) return local[n];                 // just signed in this browser
   // time bucket: a new signature shows within about a minute for every visitor, never a stale cached "missing" file
-  return `${IMG_BASE}images/image-${pad2(n)}.png?v=${Math.floor(Date.now() / 60000)}`;
+  return `${IMG_BASE}${imgPath(n)}?v=${Math.floor(Date.now() / 60000)}`;
 };
 const entryLabel = n => n === FINAL ? "Final supervisor approval" : `Week ${n}`;
 const contact = () => `<p class="sigmeta">${esc(C.Supervisor)}</p><p class="contact"><b>Hand-phone:</b> ${esc(C["Supervisor phone"])}<br><b>Email:</b> ${esc(C["Supervisor email"])}</p>`;
@@ -116,7 +117,7 @@ function armPads(root){
   root.querySelectorAll(".b-remove").forEach(b => b.onclick = async () => {
     const box = b.closest(".sig"), n = +box.dataset.n, msg = box.querySelector(".msg");
     if(!confirm(`Remove the saved signature for "${entryLabel(n)}"?`)) return;
-    if(!canPublish()) return say(msg, `Delete images/image-${pad2(n)}.png from your repository.`, "err");
+    if(!canPublish()) return say(msg, `Delete ${imgPath(n)} from your repository.`, "err");
     try {
       await ghDel(imgPath(n), `Remove supervisor signature: ${entryLabel(n)}`);
       try { await ghDel(imgPath(n, true), `Remove old clean copy: ${entryLabel(n)}`); } catch {}

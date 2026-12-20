@@ -1,4 +1,3 @@
-/* ===== EDIT YOUR CONTENT HERE ===== */
 const DATA = {
   personal: {
     "Full name": "Your full name",
@@ -34,6 +33,6 @@ const DATA = {
     comment: "" // written by the supervisor after logging in
   }
 };
-/* The supervisor signs in each signature area. Entry n is saved automatically as images/image-NN.png
-   (week 1 = image-01 ... final approval = the next number after the last week). */
+/* ... It is saved automatically as images/image-NN.png
+   (week 1 = image-01, week 2 = image-02 ...) and the final approval as images/image-final.png. */
 /* ================================== */
