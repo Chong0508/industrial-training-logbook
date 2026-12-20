@@ -1,34 +1,4 @@
-// Logbook pages: helpers, Home, Weekly Logbook, Training Summary and Print.
-const $ = s => document.querySelector(s);
-const DAY = 864e5;
-const fmt = d => d.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"});
-const short = d => d.toLocaleDateString("en-GB", {day:"numeric", month:"short", timeZone:"UTC"});
-const wkStart = n => new Date(START.getTime() + (n-1)*7*DAY);
-// Week n runs Monday to Friday, but the last week stops on the end date (so a Monday end date is week 27 on its own)
-const wkEnd = n => new Date(Math.min(wkStart(n).getTime() + 4*DAY, END.getTime()));
-const range = n => { const a = wkStart(n), b = wkEnd(n); return +a === +b ? fmt(a) : fmt(a) + " – " + fmt(b); };
-const railRange = n => { const a = wkStart(n), b = wkEnd(n);
-  return +a === +b ? fmt(a) : a.getUTCFullYear() === b.getUTCFullYear() ? short(a) + " – " + fmt(b) : fmt(a) + " – " + fmt(b); };
-// Start date to end date (both days count): total days and weeks (a part week counts as a week)
-function spanInfo(st, en){
-  const a = new Date(st), b = new Date(en); if(isNaN(a) || isNaN(b)) return null;
-  const days = Math.round((b - a) / DAY) + 1; if(days < 1) return null;
-  return {days, weeks: Math.ceil(days / 7), full: Math.floor(days / 7), rem: days % 7};
-}
-function calcParts(i){
-  if(!i) return [`<strong>—</strong><span>The end date must be on or after the start date</span>`];
-  const part = `${i.full} week${i.full === 1 ? "" : "s"}` + (i.rem ? ` and ${i.rem} day${i.rem === 1 ? "" : "s"}` : "");
-  return [`<strong>${i.weeks} weeks</strong><span>Total duration: ${part} (${i.days} days)</span>`];
-}
-const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const rows = o => Object.entries(o).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-let START, END, TOTAL, FINAL, P, C, S, rec;
-function derive(){   // recompute everything that depends on DATA (it changes when the student edits or data.json loads)
-  START = new Date(DATA.start); END = new Date(DATA.end);
-  TOTAL = Math.max(1, (spanInfo(DATA.start, DATA.end) || {weeks: 1}).weeks); FINAL = TOTAL + 1;
-  P = DATA.personal; C = DATA.company; S = DATA.summary; rec = Object.keys(DATA.weeks).map(Number);
-}
-derive();
+// app.js: the pages (Home, Weekly Logbook, Training Summary, Print) and the start-up code. Loaded last.
 
 // ---------- Home ----------
 const inputs = (grp, o) => Object.entries(o).map(([k,v]) => `<dt>${esc(k)}</dt><dd>` + (k === "About"
@@ -42,8 +12,8 @@ function renderHome(){
     $("#company").innerHTML = inputs("company", C);
     $("#duration").innerHTML = `<div><label for="eStart">Start date</label><input class="in" type="date" id="eStart" value="${esc(DATA.start)}"></div>
       <div><label for="eEnd">End date</label><input class="in" type="date" id="eEnd" value="${esc(DATA.end)}"></div>
-      <div id="calc1"></div>`;
-    const upd = () => { $("#calc1").innerHTML = calcParts(spanInfo($("#eStart").value, $("#eEnd").value))[0]; };
+      <div id="calc1"></div><div id="calc2"></div>`;
+    const upd = () => { const p = calcParts(spanInfo($("#eStart").value, $("#eEnd").value)); $("#calc1").innerHTML = p[0]; $("#calc2").innerHTML = p[1]; };
     $("#eStart").oninput = $("#eEnd").oninput = upd; upd();   // recalculates while the student changes the dates
   } else {
     $("#personal").innerHTML = rows(P);
@@ -61,7 +31,7 @@ $("#homeSave").onclick = async () => {
   if(!info) return say(msg, "The end date must be on or after the start date.", "err");
   if(info.weeks > 59) return say(msg, "The training can be at most 59 weeks long.", "err");
   if(rec.length && Math.max(...rec) > info.weeks && !confirm(`These dates give ${info.weeks} weeks, but week ${Math.max(...rec)} already has a record. It will be hidden. Continue?`)) return;
-  if(await persistMain({personal: d.personal, company: d.company, start: st, end: en}, "Home", msg)){ renderHome(); say($("#homeMsg"), "Saved successfully.", "ok"); }
+  if(await persist({personal: d.personal, company: d.company, start: st, end: en}, "Home", msg)){ renderHome(); say($("#homeMsg"), "Saved successfully.", "ok"); }
 };
 
 // ---------- Pages ----------
@@ -100,20 +70,19 @@ const bh = (ic, t) => `<h3><span class="bi">${ICON[ic]}</span>${t}</h3>`;
 const weekBody = (w, n) => {
   if(!w) return `<p class="empty">No record for this week yet.</p>`;
   const ph = photosOf(n, w);
-  // order: weekly activities -> images -> learning outcomes
-  return `<div class="block">${bh("list", "Weekly activities")}<p class="text">${esc(w.activities)}</p></div>` +
+  return `<div class="block">${bh("list", "Weekly activities")}<p class="text">${esc(w.activities)}</p></div>
+  <div class="block">${bh("goal", "Learning outcomes")}<p class="text">${esc(w.outcomes)}</p></div>` +
   (ph.length ? `<div class="block">${bh("img", ph.length > 1 ? "Images" : "Image")}` + ph.map((p, i) =>
     `<figure class="pfig"><img class="wphoto" src="${photoUrl(p)}" alt="Week ${n} image ${i+1}" onerror="this.closest('.pfig').remove()">` +
-    (p.caption ? `<figcaption class="figcap">${esc(p.caption)}</figcaption>` : "") + `</figure>`).join("") + `</div>` : "") +
-  `<div class="block">${bh("goal", "Learning outcomes")}<p class="text">${esc(w.outcomes)}</p></div>`;
+    (p.caption ? `<figcaption class="figcap">${esc(p.caption)}</figcaption>` : "") + `</figure>`).join("") + `</div>` : "");
 };
 const weekForm = (n, w) => `<div class="block">
   <div class="field"><label for="wAct">Weekly activities</label><textarea class="in" id="wAct" rows="9">${esc(w ? w.activities : "")}</textarea></div>
+  <div class="field"><label for="wOut">Learning outcomes</label><textarea class="in" id="wOut" rows="5">${esc(w ? w.outcomes : "")}</textarea></div>
   <div class="field"><label>Images <span class="opt">(optional, up to 10)</span></label>
     <div id="wPhotos"></div>
     <div class="tools" style="margin-top:0"><label class="btn sm ghost" for="wFile">Add images</label><input type="file" id="wFile" accept="image/*" multiple hidden></div>
     <p class="note" style="margin-top:8px">JPG or PNG. Each image is resized automatically. The text under an image is optional.</p></div>
-  <div class="field"><label for="wOut">Learning outcomes</label><textarea class="in" id="wOut" rows="5">${esc(w ? w.outcomes : "")}</textarea></div>
   <div class="tools"><button class="btn sm" id="wSave" type="button">Save week ${n}</button>${w ? `<button class="btn sm danger" id="wDel" type="button">Delete this week</button>` : ""}<p class="msg wmsg" role="status"></p></div></div>`;
 // Shrink a picked image to at most 1600 px and re-encode as JPEG, so uploads stay small
 function shrinkImage(file){
@@ -151,8 +120,8 @@ function armWeekForm(n){
       paint(); say(msgEl(), "");
     } catch { say(msgEl(), "Could not read that image. Please choose a JPG or PNG.", "err"); }
   };
-  const done = async (weekData, text) => {      // weekData = this week's record, or null to delete the week
-    if(await persistWeek(n, weekData, `Week ${n}`, msgEl())){ week(n); say(msgEl(), text, "ok"); }
+  const done = async (patch, text) => {
+    if(await persist(patch, `Week ${n}`, msgEl())){ week(n); say(msgEl(), text, "ok"); }
     else if($("#wSave")) $("#wSave").disabled = false;
   };
   $("#wSave").onclick = async () => {
@@ -165,13 +134,13 @@ function armWeekForm(n){
       for(const p of oldPh) if(!items.some(x => x.f === p.f)) await ghDel(`images/photos/${p.f}`, `Remove image: Week ${n}`);
     } catch(err){ $("#wSave").disabled = false; return say(msg, "Could not save the images: " + err.message, "err"); }
     const photos = items.map(p => ({f: p.f, v: p.v, ...((p.caption || "").trim() ? {caption: p.caption.trim()} : {})}));
-    done({activities: act, outcomes: out, ...(photos.length ? {photos} : {})}, "Saved successfully.");
+    done({weeks: {...DATA.weeks, [n]: {activities: act, outcomes: out, ...(photos.length ? {photos} : {})}}}, "Saved successfully.");
   };
   const del = $("#wDel");
   if(del) del.onclick = async () => {
     if(!confirm(`Delete the record for week ${n}?`)) return;
     if(canPublish()) for(const p of oldPh){ try { await ghDel(`images/photos/${p.f}`, `Remove image: Week ${n}`); } catch {} }
-    done(null, "Week deleted.");
+    const wk = {...DATA.weeks}; delete wk[n]; done({weeks: wk}, "Week deleted.");
   };
 }
 function week(n){
@@ -220,12 +189,12 @@ function summary(){
 $("#sumSave").onclick = async () => {
   const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
   const summary_ = {overview: $("#sOv").value.trim(), skills: lines("#sSk"), challenges: lines("#sCh"), conclusion: $("#sCo").value.trim(), comment: S.comment || ""};
-  const fresh = await latestMain(); if(fresh && fresh.summary) summary_.comment = fresh.summary.comment || "";   // never overwrite the supervisor's comment
-  if(await persistMain({summary: summary_}, "Training summary", $("#sumMsg"))){ summary(); say($("#sumMsg"), "Saved successfully.", "ok"); }
+  const fresh = await latestSummary(); if(fresh) summary_.comment = fresh.comment || "";   // never overwrite the supervisor's comment
+  if(await persist({summary: summary_}, "Training summary", $("#sumMsg"))){ summary(); say($("#sumMsg"), "Saved successfully.", "ok"); }
 };
 async function saveComment(){
-  const text = $("#cmt").value.trim(), base = (await latestMain()) || DATA;
-  if(await persistMain({summary: {...base.summary, comment: text}}, "Supervisor comment", $("#cmtMsg"))){ summary(); say($("#cmtMsg"), "Comment saved.", "ok"); }
+  const text = $("#cmt").value.trim(), base = (await latestSummary()) || DATA.summary;
+  if(await persist({summary: {...base, comment: text}}, "Supervisor comment", $("#cmtMsg"))){ summary(); say($("#cmtMsg"), "Comment saved.", "ok"); }
 }
 
 // ---------- Print ----------
@@ -258,6 +227,11 @@ function printDoc(from, to, extras){
     .then(() => setTimeout(() => print(), 700));
 }
 window.onafterprint = () => { document.body.classList.remove("pr"); $("#printArea").innerHTML = ""; };
-
 function rerender(){ if(page === "home") renderHome(); else if(page === "weekly") week(cur); else if(page === "summary") summary(); }
-const say = (el, text, kind) => { if(el){ el.textContent = text; el.classList.remove("ok", "err"); el.classList.add("msg"); if(kind) el.classList.add(kind); } };
+// ---------- Start ----------
+document.body.classList.add("booting");
+loadData().finally(() => {
+  derive(); renderHome(); buildPrintOpts();
+  cur = rec.length ? Math.max(...rec) : 1; buildList();
+  document.body.classList.remove("booting");
+});

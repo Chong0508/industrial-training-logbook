@@ -1,25 +1,18 @@
-// Supervisor signatures: the signature area, the drawing pad and the saved image.
-// ---------- Signatures ----------
-// Only one file is ever stored: images/image-NN.png, with the "for industrial training use only" line across it.
-// Everybody sees (and prints) that same image. No clean copy of the signature is saved anywhere.
-// Opened from a local file, images are read from the public repo instead of the local folder.
-const IMG_BASE = location.protocol === "file:" && window.LOGBOOK_CONFIG && window.LOGBOOK_CONFIG.GH && window.LOGBOOK_CONFIG.GH.owner
-  ? `https://raw.githubusercontent.com/${window.LOGBOOK_CONFIG.GH.owner}/${window.LOGBOOK_CONFIG.GH.repo}/${window.LOGBOOK_CONFIG.GH.branch}/` : "";
-const pad2 = n => String(n).padStart(2, "0");
+// sign.js: the signature area, the drawing pad and the saved signature image.
+// Only one file is ever stored per entry: images/image-NN.png (weeks) or images/image-final.png,
+// with the "for industrial training use only" line across it. Everybody sees and prints that same image.
+
 let ver = {};                 // image number -> time, so a new signature replaces the cached one
-let role = "", token = "";   // role: "supervisor" or "student" once logged in
-const isSup = () => role === "supervisor", isStu = () => role === "student";
 const local = {};             // n -> signature image just saved in this browser (shown before the site rebuilds)
 const resign = new Set(), notice = {};
-const sigFile = n => n === FINAL ? "image-final.png" : `image-${pad2(n)}.png`;   
- const isSigned = n => !!(local[n] || ver[n]);
+const isSigned = n => !!(local[n] || ver[n]);
 const sigSrc = n => {
   if(local[n]) return local[n];                 // just signed in this browser
+  // time bucket: a new signature shows within about a minute for every visitor, never a stale cached "missing" file
   return `${IMG_BASE}${imgPath(n)}?v=${Math.floor(Date.now() / 60000)}`;
 };
 const entryLabel = n => n === FINAL ? "Final supervisor approval" : `Week ${n}`;
 const contact = () => `<p class="sigmeta">${esc(C.Supervisor)}</p><p class="contact"><b>Hand-phone:</b> ${esc(C["Supervisor phone"])}<br><b>Email:</b> ${esc(C["Supervisor email"])}</p>`;
-const canPublish = () => !!(token && GH.owner && GH.repo);
 function sigBlock(heading, n, printing){
   const edit = isSup() && !printing, pad = edit && (!isSigned(n) || resign.has(n));
   const area = pad ? `<canvas class="pad" aria-label="Signature pad"></canvas><span class="padhint">Sign here with mouse, finger or stylus</span>`
@@ -50,6 +43,15 @@ function arm(root){
   if(isSup()) armPads(root);
 }
 
+const sigFile = n => n === FINAL ? "image-final.png" : `image-${pad2(n)}.png`;
+const imgPath = (n, old) => `images/${old ? "clean/" : ""}${sigFile(n)}`;
+async function probe(){   // which entries already have a signature on the live site
+  const ids = [...Array.from({length: TOTAL}, (_, i) => i + 1), FINAL];
+  const res = await Promise.all(ids.map(n =>
+    fetch(IMG_BASE + imgPath(n), {method:"HEAD", cache:"no-store"}).then(r => r.ok).catch(() => false)));
+  ver = {}; res.forEach((ok, i) => { if(ok) ver[ids[i]] = Date.now(); });
+}
+
 function makeImages(cv){
   const k = window.devicePixelRatio || 1, W = cv.width, H = cv.height;
   const d = cv.getContext("2d").getImageData(0, 0, W, H).data;
@@ -75,6 +77,7 @@ function makeImages(cv){
   c.restore();
   return {clean: clean.toDataURL("image/png"), marked: mk.toDataURL("image/png")};
 }
+
 
 function armPads(root){
   root.querySelectorAll("canvas.pad").forEach(cv => {
