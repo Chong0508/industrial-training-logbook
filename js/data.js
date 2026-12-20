@@ -51,17 +51,16 @@ const wkEnd = n => new Date(Math.min(wkStart(n).getTime() + 4*DAY, END.getTime()
 const range = n => { const a = wkStart(n), b = wkEnd(n); return +a === +b ? fmt(a) : fmt(a) + " – " + fmt(b); };
 const railRange = n => { const a = wkStart(n), b = wkEnd(n);
   return +a === +b ? fmt(a) : a.getUTCFullYear() === b.getUTCFullYear() ? short(a) + " – " + fmt(b) : fmt(a) + " – " + fmt(b); };
-// Start date to end date (both days count): total days, weeks (a part week counts as a week) and working days
+// Start date to end date (both days count): total days and weeks (a part week counts as a week)
 function spanInfo(st, en){
   const a = new Date(st), b = new Date(en); if(isNaN(a) || isNaN(b)) return null;
   const days = Math.round((b - a) / DAY) + 1; if(days < 1) return null;
-  let work = 0; for(let i = 0; i < days; i++){ const d = new Date(a.getTime() + i*DAY).getUTCDay(); if(d > 0 && d < 6) work++; }
-  return {days, weeks: Math.ceil(days / 7), full: Math.floor(days / 7), rem: days % 7, work};
+  return {days, weeks: Math.ceil(days / 7), full: Math.floor(days / 7), rem: days % 7};
 }
 function calcParts(i){
-  if(!i) return [`<strong>—</strong><span>The end date must be on or after the start date</span>`, `<strong>—</strong><span>Working days</span>`];
+  if(!i) return [`<strong>—</strong><span>The end date must be on or after the start date</span>`];
   const part = `${i.full} week${i.full === 1 ? "" : "s"}` + (i.rem ? ` and ${i.rem} day${i.rem === 1 ? "" : "s"}` : "");
-  return [`<strong>${i.weeks} weeks</strong><span>Total duration: ${part} (${i.days} days)</span>`, `<strong>${i.work} days</strong><span>Working days, Monday to Friday</span>`];
+  return [`<strong>${i.weeks} weeks</strong><span>Total duration: ${part} (${i.days} days)</span>`];
 }
 const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rows = o => Object.entries(o).map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");

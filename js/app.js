@@ -12,8 +12,8 @@ function renderHome(){
     $("#company").innerHTML = inputs("company", C);
     $("#duration").innerHTML = `<div><label for="eStart">Start date</label><input class="in" type="date" id="eStart" value="${esc(DATA.start)}"></div>
       <div><label for="eEnd">End date</label><input class="in" type="date" id="eEnd" value="${esc(DATA.end)}"></div>
-      <div id="calc1"></div><div id="calc2"></div>`;
-    const upd = () => { const p = calcParts(spanInfo($("#eStart").value, $("#eEnd").value)); $("#calc1").innerHTML = p[0]; $("#calc2").innerHTML = p[1]; };
+      <div id="calc1"></div>`;
+    const upd = () => { const p = calcParts(spanInfo($("#eStart").value, $("#eEnd").value)); $("#calc1").innerHTML = p[0]; };
     $("#eStart").oninput = $("#eEnd").oninput = upd; upd();   // recalculates while the student changes the dates
   } else {
     $("#personal").innerHTML = rows(P);
