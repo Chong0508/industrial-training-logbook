@@ -1,22 +1,22 @@
 {
   "personal": {
-    "Full name": "Your full name",
-    "Matric no.": "Your matric number",
-    "Programme": "Bachelor of Information Technology",
+    "Full name": "Chong Mun Kei",
+    "Matric no.": "298767",
+    "Programme": "Bachelor of Information Technology with Honours",
     "University": "Universiti Utara Malaysia",
-    "Faculty supervisor": "Name of lecturer",
-    "Hand-phone": "Your hand-phone number",
-    "Email": "Your email address"
+    "Faculty supervisor": "Dr. Baharudin Bin Osman",
+    "Hand-phone": "010-3090346",
+    "Email": "mk.chong5@gmail.com"
   },
   "company": {
     "Name": "Coherent Malaysia Sdn. Bhd.",
-    "Location": "Chemor, Perak, Malaysia",
+    "Location": "Plot 1, Kinta Free Industrial Zone, Off Jalan Tunku Abdul Rahman, 31200 Chemor, Negeri Perak, Malaysia.",
     "Department": "Test and Development Team",
     "Section": "Driver Development",
-    "Supervisor": "Name of company supervisor",
-    "Supervisor phone": "Supervisor hand-phone number",
-    "Supervisor email": "Supervisor email address",
-    "About": "Add a short description of the companyAdd a short description of the companyAdd a short description of the companyAdd a short description of the companyAdd a short description of the company"
+    "Supervisor": "Mr. Muhammad Amzari Bin Najmi",
+    "Supervisor phone": "amzari.najmi@coherent.com",
+    "Supervisor email": "013-4908416",
+    "About": "Coherent Malaysia Sdn. Bhd. is a technology and manufacturing company specialising in photonics, optical communication, and laser-based solutions. Its operations involve the development and production of advanced optical components and systems used in industries such as telecommunications, industrial manufacturing, and electronics. The company provides an environment where engineering, software development, and testing activities support the production and quality assurance of high-performance optical products."
   },
   "start": "2026-09-21",
   "end": "2027-03-22"
