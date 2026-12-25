@@ -10,10 +10,11 @@ const DATA = {
     "University": "Universiti Utara Malaysia",
     "Hand-phone": "Your hand-phone number",
     "Email": "Your email address",
-    "Faculty supervisor": "Name of lecturer",
     "Faculty supervisor phone": "Lecturer hand-phone number",
-    "Faculty supervisor email": "Lecturer email address"
+    "Faculty supervisor email": "Lecturer email address",
+    "Faculty supervisor": "Name of lecturer"
   },
+
   company: {
     "Name": "Coherent Malaysia Sdn. Bhd.",
     "Location": "Chemor, Perak, Malaysia",

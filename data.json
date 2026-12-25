@@ -4,9 +4,11 @@
     "Matric no.": "298767",
     "Programme": "Bachelor of Information Technology with Honours",
     "University": "Universiti Utara Malaysia",
-    "Faculty supervisor": "Dr. Baharudin Bin Osman",
     "Hand-phone": "010-3090346",
-    "Email": "mk.chong5@gmail.com"
+    "Email": "mk.chong5@gmail.com",
+    "Faculty supervisor": "Dr. Baharudin Bin Osman",
+    "Faculty supervisor phone": "012-5104950",
+    "Faculty supervisor email": "bahaosman@uum.edu.my"
   },
   "company": {
     "Name": "Coherent Malaysia Sdn. Bhd.",
@@ -15,8 +17,7 @@
     "Section": "Driver Development",
     "Supervisor": "Mr. Muhammad Amzari Bin Najmi",
     "Supervisor phone": "amzari.najmi@coherent.com",
-    "Supervisor email": "013-4908416",
-    "About": "Coherent Malaysia Sdn. Bhd. is a technology and manufacturing company specialising in photonics, optical communication, and laser-based solutions. Its operations involve the development and production of advanced optical components and systems used in industries such as telecommunications, industrial manufacturing, and electronics. The company provides an environment where engineering, software development, and testing activities support the production and quality assurance of high-performance optical products."
+    "Supervisor email": "013-4908416"
   },
   "start": "2026-09-21",
   "end": "2027-03-22"
