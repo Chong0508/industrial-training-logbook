@@ -8,9 +8,11 @@ const DATA = {
     "Matric no.": "Your matric number",
     "Programme": "Bachelor of Information Technology",
     "University": "Universiti Utara Malaysia",
-    "Faculty supervisor": "Name of lecturer",
     "Hand-phone": "Your hand-phone number",
-    "Email": "Your email address"
+    "Email": "Your email address",
+    "Faculty supervisor": "Name of lecturer",
+    "Faculty supervisor phone": "Lecturer hand-phone number",
+    "Faculty supervisor email": "Lecturer email address"
   },
   company: {
     "Name": "Coherent Malaysia Sdn. Bhd.",
