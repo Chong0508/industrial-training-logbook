@@ -1,4 +1,17 @@
 {
-  "activities": "During the second week of my industrial training, I continued gaining practical experience with the testing equipment and software applications used by the department. I attended a team meeting to understand the team's ongoing activities and progress. I also continued learning about the MPI Tester, including its basic operation, setup procedures, and the technical knowledge required for its operation. In addition, I was introduced to ParTest and learned its launching procedure and related technical requirements. I also reviewed the MultiUploaderV5 source code and documentation to gain a better understanding of its structure and functionality.\n\nDuring the week, I encountered an unexpected shutdown issue with the MPI Tester and participated in troubleshooting the problem with guidance from department colleagues. On 1 October, I returned to the production line to assist with the tester reset and further troubleshooting. After carrying out the necessary procedures, the MPI Tester was successfully restored to normal operation. I also learned how to launch and operate MultiUploaderV5. On the final day, production line activities were temporarily suspended for testing of a new system, and I participated in a team-building activity organised by the company.",
-  "outcomes": "- Improved understanding of MPI Tester operation, initial setup, and recovery procedures through hands-on practice.\n- Gained practical troubleshooting experience by investigating an unexpected tester shutdown and assisting with the recovery process.\n- Developed familiarity with ParTest and MultiUploaderV5, particularly their launching procedures and basic operation.\n- Strengthened understanding of software structure and functionality by reviewing the MultiUploaderV5 source code and documentation.\n- Gained better insight into the department's daily operations, team activities, and the importance of collaboration when handling technical issues."
+  "activities": [
+    {
+      "title": "MPI Tester Familiarisation and Troubleshooting",
+      "detail": "Continued familiarising myself with the MPI Tester, including its basic operation, setup procedures and related technical knowledge. I also participated in troubleshooting an unexpected tester shutdown with guidance from department colleagues. Through further investigation and reset procedures, the tester was successfully restored to its expected operating condition."
+    },
+    {
+      "title": "Software Application Familiarisation",
+      "detail": "Continued reviewing the source code and documentation of MultiUploaderV5 to understand its structure and functionality. I also learned how to launch and operate the application within the testing environment. In addition, I was introduced to ParTest and gained an understanding of its launching procedure and basic operation."
+    },
+    {
+      "title": "Team Meeting and Team-building",
+      "detail": "Participated in the department's team meeting to understand ongoing activities and work progress. I also joined a company-organised team-building activity, which provided an opportunity to interact with colleagues outside the usual working environment."
+    }
+  ],
+  "outcomes": "- Gained practical experience in MPI Tester setup, reset and troubleshooting procedures.\n- Improved understanding of MultiUploaderV5 source code and application functionality.\n- Acquired basic knowledge of ParTest and its operation.\n- Developed problem-solving skills through hands-on troubleshooting and collaboration with colleagues."
 }
