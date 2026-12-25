@@ -1,5 +1,18 @@
 {
-  "activities": "1. Company Orientation\nDuring the first week of my industrial training at Coherent Malaysia Sdn. Bhd., I completed the registration process and attended the company orientation to learn about its background, workplace policies, procedures, and training guidelines. I also familiarised myself with the company premises, collected the required personal protective equipment, and met the department colleagues.\n\n2. Department and Software Familiarisation\nI attended a software team meeting to understand the department's ongoing projects and reviewed internal documentation through the company intranet. I also began exploring the source code of MultiUploaderV5 to understand its structure and functionality, while completing the required industrial training documentation with my supervisor.\n\n3. Production Tester Introduction\nI visited the production line to learn about the setup and operation of the software tester. By reviewing its documentation and observing the testing procedures, I gained practical exposure to the equipment and assisted in identifying and troubleshooting basic operational errors.",
+  "activities": [
+    {
+      "title": "Company Orientation",
+      "detail": "During the first week of my industrial training at Coherent Malaysia Sdn. Bhd., I completed the registration process and attended the company orientation to learn about its background, workplace policies, procedures, and training guidelines. I also familiarised myself with the company premises, collected the required personal protective equipment, and met the department colleagues."
+    },
+    {
+      "title": "Department and Software Familiarisation",
+      "detail": "I attended a software team meeting to understand the department's ongoing projects and reviewed internal documentation through the company intranet. I also began exploring the source code of MultiUploaderV5 to understand its structure and functionality, while completing the required industrial training documentation with my supervisor."
+    },
+    {
+      "title": "Production Tester Introduction",
+      "detail": "I visited the production line to learn about the setup and operation of the software tester. By reviewing its documentation and observing the testing procedures, I gained practical exposure to the equipment and assisted in identifying and troubleshooting basic operational errors."
+    }
+  ],
   "outcomes": "- Understood company policies and workplace procedures.\n- Became familiar with the department's activities.\n- Gained initial experience reviewing software source code.\n- Learned basic tester setup, operation, and troubleshooting.\n- Understood the relationship between software and production testing.",
   "photos": [
     {
