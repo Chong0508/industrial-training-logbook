@@ -21,8 +21,7 @@ const DATA = {
     "Section": "Driver Development",
     "Supervisor": "Name of company supervisor",
     "Supervisor phone": "Supervisor hand-phone number",
-    "Supervisor email": "Supervisor email address",
-    "About": "Add a short description of the company"
+    "Supervisor email": "Supervisor email address"
   },
   start: "2026-09-21", end: "2027-03-22",
   weeks: {
