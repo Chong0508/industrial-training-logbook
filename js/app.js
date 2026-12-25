@@ -67,23 +67,148 @@ const ICON = {
   img: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>'
 };
 const bh = (ic, t) => `<h3><span class="bi">${ICON[ic]}</span>${t}</h3>`;
+
+// Read both the new activity format and older text-based records.
+function actsOf(w) {
+  if (!w || !w.activities) return [];
+
+  // New format: activities are stored as an array of objects.
+  if (Array.isArray(w.activities)) {
+    return w.activities;
+  }
+
+  // Older format: convert paragraphs into separate activities.
+  return w.activities
+    .trim()
+    .split(/\n\s*\n/)
+    .filter(activity => activity.trim())
+    .map((activity, index) => ({
+      title: `Activity ${String(index + 1).padStart(2, "0")}`,
+      detail: activity.trim()
+    }));
+}
+
 const weekBody = (w, n) => {
   if(!w) return `<p class="empty">No record for this week yet.</p>`;
+
   const ph = photosOf(n, w);
-  return `<div class="block">${bh("list", "Weekly activities")}<p class="text">${esc(w.activities)}</p></div>
-  <div class="block">${bh("goal", "Learning outcomes")}<p class="text">${esc(w.outcomes)}</p></div>` +
-  (ph.length ? `<div class="block">${bh("img", ph.length > 1 ? "Images" : "Image")}` + ph.map((p, i) =>
-    `<figure class="pfig"><img class="wphoto" src="${photoUrl(p)}" alt="Week ${n} image ${i+1}" onerror="this.closest('.pfig').remove()">` +
-    (p.caption ? `<figcaption class="figcap">${esc(p.caption)}</figcaption>` : "") + `</figure>`).join("") + `</div>` : "");
+  const acts = actsOf(w);
+
+  return `
+    <div class="block">
+      ${bh("list", "Weekly activities")}
+
+      ${
+        acts.length
+          ? `<ol class="activity-list">
+              ${acts.map((t, i) => `
+                <li class="activity-card">
+                  <div class="activity-heading">
+                    <span class="activity-number">
+                      ${String(i + 1).padStart(2, "0")}
+                    </span>
+
+                    <h4 class="activity-title">
+                      ${esc(t.title || "Activity")}
+                    </h4>
+                  </div>
+
+                  ${
+                    t.detail
+                      ? `<p class="activity-detail">${esc(t.detail)}</p>`
+                      : ""
+                  }
+                </li>
+              `).join("")}
+            </ol>`
+          : `<p class="empty">No activities added.</p>`
+      }
+    </div>
+
+    ${
+      ph.length
+        ? `
+          <div class="block">
+            ${bh("img", ph.length > 1 ? "Images" : "Image")}
+
+            ${ph.map((p, i) => `
+              <figure class="pfig">
+                <img
+                  class="wphoto"
+                  src="${photoUrl(p)}"
+                  alt="Week ${n} image ${i + 1}"
+                  onerror="this.closest('.pfig').remove()"
+                >
+
+                ${
+                  p.caption
+                    ? `<figcaption class="figcap">${esc(p.caption)}</figcaption>`
+                    : ""
+                }
+              </figure>
+            `).join("")}
+          </div>
+        `
+        : ""
+    }
+
+    <div class="block">
+      ${bh("goal", "Learning outcomes")}
+      <p class="text">${esc(w.outcomes)}</p>
+    </div>
+  `;
 };
-const weekForm = (n, w) => `<div class="block">
-  <div class="field"><label for="wAct">Weekly activities</label><textarea class="in" id="wAct" rows="9">${esc(w ? w.activities : "")}</textarea></div>
-  <div class="field"><label for="wOut">Learning outcomes</label><textarea class="in" id="wOut" rows="5">${esc(w ? w.outcomes : "")}</textarea></div>
-  <div class="field"><label>Images <span class="opt">(optional, up to 10)</span></label>
-    <div id="wPhotos"></div>
-    <div class="tools" style="margin-top:0"><label class="btn sm ghost" for="wFile">Add images</label><input type="file" id="wFile" accept="image/*" multiple hidden></div>
-    <p class="note" style="margin-top:8px">JPG or PNG. Each image is resized automatically. The text under an image is optional.</p></div>
-  <div class="tools"><button class="btn sm" id="wSave" type="button">Save week ${n}</button>${w ? `<button class="btn sm danger" id="wDel" type="button">Delete this week</button>` : ""}<p class="msg wmsg" role="status"></p></div></div>`;
+
+  const weekForm = (n, w) => `<div class="block">
+
+    ${bh("list", "Weekly activities")}
+
+    <div id="wActivities"></div>
+
+    <div class="tools" style="margin-top:12px;margin-bottom:12px">
+      <button class="btn sm" id="wAddActivity" type="button">
+        + Add activity
+      </button>
+    </div>
+
+    <div class="block">
+      ${bh("img", "Images")}
+
+      <div id="wPhotos"></div>
+
+      <div class="tools" style="margin-top:12px">
+        <label class="btn sm" for="wFile">+ Add images</label>
+        <input type="file" id="wFile" accept="image/*" multiple hidden>
+      </div>
+
+      <p class="note" style="margin-top:8px">
+        JPG or PNG. Each image is resized automatically.
+        The text under an image is optional.
+      </p>
+    </div>
+
+    <div class="block">
+      ${bh("goal", "Learning outcomes")}
+
+      <div class="field">
+        <textarea class="in" id="wOut" rows="5">${esc(w ? w.outcomes : "")}</textarea>
+      </div>
+    </div>
+
+    <div class="tools">
+      <button class="btn sm" id="wSave" type="button">
+        Save week ${n}
+      </button>
+
+      ${w ? `<button class="btn sm danger" id="wDel" type="button">
+        Delete this week
+      </button>` : ""}
+
+      <p class="msg wmsg" role="status"></p>
+    </div>
+
+  </div>`;
+
 // Shrink a picked image to at most 1600 px and re-encode as JPEG, so uploads stay small
 function shrinkImage(file){
   return new Promise((resolve, reject) => {
@@ -99,9 +224,88 @@ function shrinkImage(file){
   });
 }
 function armWeekForm(n){
-  const old = DATA.weeks[n], oldPh = old ? photosOf(n, old) : [];
-  let items = oldPh.map(p => ({...p}));          // existing images; newly added ones also carry .data
+  const old = DATA.weeks[n];
+  const oldPh = old ? photosOf(n, old) : [];
+
+  let items = oldPh.map(p => ({...p}));
+
+  // Load previously saved activities.
+  let activities = old ? actsOf(old).map(a => ({
+    title: a.title || "",
+    detail: a.detail || a.description || ""
+  })) : [];
+
   const msgEl = () => $("#weekView .wmsg");
+
+  // Display activity title and description fields.
+  const paintActivities = () => {
+    $("#wActivities").innerHTML = activities.length
+      ? activities.map((a, i) => `
+          <div class="activity-editor">
+            <div class="activity-editor-heading">
+              <strong>Activity ${String(i + 1).padStart(2, "0")}</strong>
+              <button class="btn sm danger remove-activity"
+                data-i="${i}" type="button">
+                Remove
+              </button>
+            </div>
+
+            <div class="field">
+              <label>Activity title</label>
+              <input class="in activity-title-input"
+                data-i="${i}"
+                maxlength="120"
+                placeholder="e.g. Company Orientation"
+                value="${esc(a.title)}">
+            </div>
+
+            <div class="field">
+              <label>Description</label>
+              <textarea class="in activity-detail-input"
+                data-i="${i}"
+                rows="3"
+                placeholder="Describe what you did...">${esc(a.detail)}</textarea>
+            </div>
+          </div>
+        `).join("")
+      : `<div class="photobox">No activities added yet.</div>`;
+
+    // Update activity titles.
+    document.querySelectorAll(".activity-title-input").forEach(el => {
+      el.oninput = () => {
+        activities[+el.dataset.i].title = el.value;
+      };
+    });
+
+    // Update activity descriptions.
+    document.querySelectorAll(".activity-detail-input").forEach(el => {
+      el.oninput = () => {
+        activities[+el.dataset.i].detail = el.value;
+      };
+    });
+
+    // Remove an activity.
+    document.querySelectorAll(".remove-activity").forEach(el => {
+      el.onclick = () => {
+        activities.splice(+el.dataset.i, 1);
+        paintActivities();
+      };
+    });
+  };
+
+  // Add a new activity.
+  $("#wAddActivity").onclick = () => {
+    activities.push({
+      title: "",
+      detail: ""
+    });
+
+    paintActivities();
+  };
+
+  // Display existing activities.
+  paintActivities();
+
   const paint = () => {
     $("#wPhotos").innerHTML = items.length ? items.map((p, i) => `<div class="pitem"><img src="${p.data || photoUrl(p)}" alt="Image ${i+1}"><div>
       <input class="in cap" data-i="${i}" maxlength="160" placeholder="Text under the image (optional)" value="${esc(p.caption || "")}">
@@ -125,16 +329,82 @@ function armWeekForm(n){
     else if($("#wSave")) $("#wSave").disabled = false;
   };
   $("#wSave").onclick = async () => {
-    const msg = msgEl(), act = $("#wAct").value.trim(), out = $("#wOut").value.trim();
-    if(!act && !out && !items.length) return say(msg, "Please write the weekly activities.", "err");
-    if(!canPublish()) return say(msg, "Saving is not set up yet. Create config.js with setup.html and upload it next to index.html.", "err");
-    $("#wSave").disabled = true; say(msg, "Saving…");
+    const msg = msgEl();
+    const out = $("#wOut").value.trim();
+
+    // Read the latest values from the activity fields.
+    const savedActivities = activities.map(a => ({
+      title: a.title.trim(),
+      detail: a.detail.trim()
+    }));
+
+    // Remove completely empty activities.
+    const validActivities = savedActivities.filter(a =>
+      a.title || a.detail
+    );
+
+    // Check that every activity has both a title and description.
+    const incomplete = validActivities.some(a =>
+      !a.title || !a.detail
+    );
+
+    if (incomplete) {
+      return say(msg, "Please complete both the title and description for every activity.", "err");
+    }
+
+    if (!validActivities.length && !out && !items.length) {
+      return say(msg, "Please add at least one activity.", "err");
+    }
+
+    if (!canPublish()) {
+      return say(msg, "Saving is not set up yet. Create config.js with setup.html and upload it next to index.html.", "err");
+    }
+
+    $("#wSave").disabled = true;
+    say(msg, "Saving…");
+
     try {
-      for(const p of items) if(p.data) await ghPut(`images/photos/${p.f}`, p.data, `Add image: Week ${n}`);
-      for(const p of oldPh) if(!items.some(x => x.f === p.f)) await ghDel(`images/photos/${p.f}`, `Remove image: Week ${n}`);
-    } catch(err){ $("#wSave").disabled = false; return say(msg, "Could not save the images: " + err.message, "err"); }
-    const photos = items.map(p => ({f: p.f, v: p.v, ...((p.caption || "").trim() ? {caption: p.caption.trim()} : {})}));
-    done({weeks: {...DATA.weeks, [n]: {activities: act, outcomes: out, ...(photos.length ? {photos} : {})}}}, "Saved successfully.");
+      for (const p of items) {
+        if (p.data) {
+          await ghPut(
+            `images/photos/${p.f}`,
+            p.data,
+            `Add image: Week ${n}`
+          );
+        }
+      }
+
+      for (const p of oldPh) {
+        if (!items.some(x => x.f === p.f)) {
+          await ghDel(
+            `images/photos/${p.f}`,
+            `Remove image: Week ${n}`
+          );
+        }
+      }
+    } catch(err) {
+      $("#wSave").disabled = false;
+      return say(msg, "Could not save the images: " + err.message, "err");
+    }
+
+    const photos = items.map(p => ({
+      f: p.f,
+      v: p.v,
+      ...((p.caption || "").trim()
+        ? {caption: p.caption.trim()}
+        : {})
+    }));
+
+    done({
+      weeks: {
+        ...DATA.weeks,
+        [n]: {
+          activities: validActivities,
+          outcomes: out,
+          ...(photos.length ? {photos} : {})
+        }
+      }
+    }, "Saved successfully.");
   };
   const del = $("#wDel");
   if(del) del.onclick = async () => {

@@ -29,14 +29,11 @@ header::before{content:"";display:block;height:4px;background:linear-gradient(90
 .act-sup{background:var(--ink);border-color:var(--ink);color:#fff}
 .act-sup:hover{background:#18406a}
 .act-sup.on{background:var(--laser);border-color:var(--laser)}
+main{padding:48px 0 56px}
 .page{display:none}.page.on{display:block}
 
-/* Breathing room between the header and the first block (main also has the .wrap class, whose padding would win over a plain main rule) */
-main.wrap{padding:24px 24px 56px}
-.hero{margin-bottom:28px}
-
 /* Cards */
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px}
 .card+.card,.grid2+.card,.card+.grid2{margin-top:20px}
 .card h2{font-size:21px;margin-bottom:16px;padding-left:12px;border-left:4px solid var(--blue)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
@@ -159,8 +156,366 @@ dd .in{font-weight:400}
 .editbar .btnrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 body.booting main{visibility:hidden}
 .wphoto{display:block;max-width:100%;max-height:420px;border-radius:6px;border:1px solid var(--line)}
-.pfig{margin:0 0 18px}.pfig:last-child{margin-bottom:0}
-.figcap{font-size:13px;color:var(--muted);margin-top:6px}
+.pfig{margin:0 0 22px;text-align:center}.pfig:last-child{margin-bottom:0}
+.pfig .wphoto{margin:0 auto}
+.figcap{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+
+.activity-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+/* Individual activity card */
+.activity-card {
+  position: relative;
+  padding: 18px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 9px;
+  transition: border-color .2s ease,
+              box-shadow .2s ease;
+}
+
+.activity-card:hover {
+  border-left-color: var(--laser);
+  box-shadow: 0 4px 14px rgba(15,45,77,.07);
+}
+
+/* Activity title and number */
+.activity-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.activity-number {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.activity-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  min-width: 0;
+  margin: 0;
+}
+
+/* Activity description */
+.activity-detail {
+  padding-left: 46px;
+  color: var(--ink2);
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Weekly activity editor */
+.activity-editor {
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line, #dce3ec);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+}
+
+.activity-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.activity-editor-heading strong {
+  font-size: 14px;
+  color: var(--text, #1e293b);
+}
+
+.activity-editor .field {
+  margin-bottom: 14px;
+}
+
+.activity-editor .field:last-child {
+  margin-bottom: 0;
+}
+
+.activity-editor .in {
+  width: 100%;
+}
+
+/* Weekly form section headings */
+#weekView .field > label {
+  display: block;
+  margin-bottom: 9px;
+  color: #24364b;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+/* Consistent spacing between form sections */
+#weekView .field {
+  margin-bottom: 22px;
+}
+
+/* ==========================================
+   STUDENT ACTIVITY EDITING FORM
+   ========================================== */
+
+.arow {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.anum {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--blue),var(--ink));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 600 15px var(--sans);
+}
+
+.afields {
+  display: grid;
+  grid-template-columns: minmax(150px,32%) minmax(0,1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.afields .in {
+  resize: vertical;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media(max-width:700px) {
+
+  /* Activity display */
+  .activity-card {
+    padding: 15px 16px;
+  }
+
+  .activity-heading {
+    gap: 10px;
+  }
+
+  .activity-number {
+    width: 32px;
+    height: 32px;
+  }
+
+  .activity-title {
+    font-size: 17px;
+  }
+
+  .activity-detail {
+    padding-left: 0;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* Activity editing */
+  .arow {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .arow .ar {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .afields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.activity-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+/* Individual activity card */
+.activity-card {
+  position: relative;
+  padding: 18px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 9px;
+  transition: border-color .2s ease,
+              box-shadow .2s ease;
+}
+
+.activity-card:hover {
+  border-left-color: var(--laser);
+  box-shadow: 0 4px 14px rgba(15,45,77,.07);
+}
+
+/* Activity title and number */
+.activity-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.activity-number {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.activity-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  min-width: 0;
+  margin: 0;
+}
+
+/* Activity description */
+.activity-detail {
+  padding-left: 46px;
+  color: var(--ink2);
+  font-size: 14px;
+  line-height: 1.85;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   STUDENT ACTIVITY EDITING FORM
+   ========================================== */
+
+.arow {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.anum {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,var(--blue),var(--ink));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 600 15px var(--sans);
+}
+
+.afields {
+  display: grid;
+  grid-template-columns: minmax(150px,32%) minmax(0,1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.afields .in {
+  resize: vertical;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media(max-width:700px) {
+
+  /* Activity display */
+  .activity-card {
+    padding: 15px 16px;
+  }
+
+  .activity-heading {
+    gap: 10px;
+  }
+
+  .activity-number {
+    width: 32px;
+    height: 32px;
+  }
+
+  .activity-title {
+    font-size: 17px;
+  }
+
+  .activity-detail {
+    padding-left: 0;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  /* Activity editing */
+  .arow {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .arow .ar {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .afields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The student's form: one card per activity */
+.arow{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:start;margin-bottom:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.anum{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--ink));color:#fff;display:grid;place-items:center;font:600 15px var(--sans)}
+.afields{display:grid;grid-template-columns:minmax(150px,32%) minmax(0,1fr);gap:10px;min-width:0}
+.afields .in{resize:vertical}
+@media(max-width:700px){.arow{grid-template-columns:36px 1fr}.arow .ar{grid-column:2;justify-self:start}.afields{grid-template-columns:1fr}}
 .photobox{border:1px dashed #8fb0d3;border-radius:8px;background:var(--soft);padding:12px;margin-bottom:10px;text-align:center;color:var(--muted);font-size:14px}
 .pitem{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;margin-bottom:12px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
 .pitem img{width:120px;height:90px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#fff}
@@ -177,6 +532,10 @@ label.btn{display:inline-block;margin:0}
 .pdoc .wphoto{max-height:85mm;border:0}
 .pdoc .pfig{break-inside:avoid;page-break-inside:avoid}
 .pdoc .figcap{color:#000;font-size:12px}
+.pdoc .acts li{break-inside:avoid;page-break-inside:avoid}
+.pdoc .acts li::before{background:#fff;color:#000;border:1.2px solid #000;box-shadow:none}
+.pdoc .acts{border:1px solid #000;border-radius:0}.pdoc .ah{background:#fff;border-right-color:#999}.pdoc .acts li{border-top-color:#999}
+.pdoc .at,.pdoc .ad{color:#000}.pdoc .at{font-size:16px}.pdoc .ad{font-size:14px}
 .pdoc .sig{break-inside:avoid;page-break-inside:avoid;margin-top:14mm;background:#fff;border:0;padding:0}
 .pdoc .sigarea{min-height:34mm;border:1.2px solid #000;border-radius:0;padding:10mm 8mm 13mm}
 .pdoc .sigtag,.pdoc .sigcap{color:#000}
@@ -188,7 +547,7 @@ label.btn{display:inline-block;margin:0}
 
 @media(max-width:800px){.weekly{grid-template-columns:1fr}.rail{position:static}.list{display:flex;overflow-x:auto;max-height:none}
  .wi{min-width:130px;border-bottom:0;border-right:1px solid var(--line);border-left:0;border-top:3px solid transparent}.wi.on{border-top-color:var(--blue)}.rail h3{display:none}}
-@media(max-width:700px){main.wrap{padding-top:20px}.grid2,.dur,.prow{grid-template-columns:1fr}.tab svg{display:none}.wbanner{margin:-20px -20px 18px;padding:18px 20px 22px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}
+@media(max-width:700px){.grid2,.dur,.prow{grid-template-columns:1fr}.tab svg{display:none}.wbanner{margin:-20px -20px 18px;padding:18px 20px 22px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}
  .hero{padding:28px 24px}.hero h1{font-size:30px}.card{padding:20px}
  .pitem{grid-template-columns:90px 1fr}.pitem img{width:90px;height:70px}
  .head{flex-direction:column;align-items:stretch}.tabs{width:100%}.tab{flex:1;padding:8px 4px;font-size:12px}
