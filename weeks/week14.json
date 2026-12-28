@@ -1,0 +1,32 @@
+{
+  "activities": [
+    {
+      "title": "DSP Temperature Conversion Formula",
+      "detail": "Continued working on production software enhancements assigned by Mr. Amzari. Reviewed the existing test class and identified the section requiring modification to implement the updated DSP temperature conversion formula. After modifying the source code, I learned how to convert an ICT Testplan, which involved a different procedure compared to other testplans and specfiles. I then debugged and tested the updated code on my local laptop, captured screenshots as verification evidence, and submitted the changes to Mr. Amzari for review."
+    },
+    {
+      "title": "JO Information Logging Enhancement: MfgOrderName Parameter",
+      "detail": "Received a task to add the MfgOrderName measurement parameter to the existing JO Information logging process. I reviewed the relevant source code, implemented the required modifications, added the new parameter to the testplan, and converted it using the specfile converter. However, the initial testing was unsuccessful. Under Mr. Amzari's guidance, I investigated the SQL logging process using another function and discovered that the parameter name in the SQL query differed from the expected name. The issue required further clarification from the IT Department."
+    },
+    {
+      "title": "New Test Class Development: Check Workflow",
+      "detail": "Developed a new test class called Check Workflow to verify whether the current workflow matched the workflow specified in the testplan. I first studied the existing Check JO test class to understand its implementation and validation logic. Based on this reference, I developed the required workflow verification logic and performed debugging to test its functionality. After completing the implementation and testing, I submitted the updated code to Mr. Amzari for review."
+    },
+    {
+      "title": "Production Software Enhancement: Automatic Testplan Update",
+      "detail": "Received a software enhancement request from Justin to improve the testplan updating process in ParTest. The enhancement involved comparing the local testplan date with the latest testplan date on the production server. If a newer version was detected, the application would automatically download the updated testplan and prompt the operator to reload it without restarting ParTest. This feature aimed to reduce loading time and eliminate the need for technicians to update each tester manually. I reviewed the existing source code, implemented the required functionality, and performed several debugging sessions. After identifying and correcting a file path issue, I verified that the automatic download and operator notification worked as expected. The updated code was then submitted to Mr. Amzari for review."
+    },
+    {
+      "title": "25 December 2026 - Christmas Public Holiday",
+      "detail": "Did not attend work on 25 December 2026 due to the Christmas public holiday."
+    }
+  ],
+  "outcomes": "- Improved understanding of DSP temperature conversion and ICT Testplan conversion.\n- Gained experience modifying measurement parameters and troubleshooting SQL logging issues.\n- Learned to develop and debug workflow validation test classes.\n- Gained experience implementing automatic testplan updates.\n- Enhanced source code modification, debugging, and troubleshooting skills.",
+  "photos": [
+    {
+      "f": "week-14-my6oix1m0.jpg",
+      "v": 1798426200010,
+      "caption": "Email for Check Workflow Request"
+    }
+  ]
+}
