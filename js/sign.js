@@ -12,7 +12,7 @@ const sigSrc = n => {
   return `${IMG_BASE}${imgPath(n)}?v=${Math.floor(Date.now() / 60000)}`;
 };
 const entryLabel = n => n === FINAL ? "Final supervisor approval" : `Week ${n}`;
-const contact = () => `<p class="sigmeta">${esc(C.Supervisor)}</p><p class="contact"><b>Hand-phone:</b> ${esc(C["Supervisor phone"])}<br><b>Email:</b> ${esc(C["Supervisor email"])}</p>`;
+const contact = () => `<p class="sigmeta">${esc(C.Supervisor)}</p><p class="contact"><b>Contact No:</b> ${esc(C["Supervisor Contact No"])}<br><b>Email:</b> ${esc(C["Supervisor Email"])}</p>`;
 function sigBlock(heading, n, printing){
   const edit = isSup() && !printing, pad = edit && (!isSigned(n) || resign.has(n));
   const area = pad ? `<canvas class="pad" aria-label="Signature pad"></canvas><span class="padhint">Sign here with mouse, finger or stylus</span>`
