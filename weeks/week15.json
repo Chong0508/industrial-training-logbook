@@ -1,0 +1,32 @@
+{
+  "activities": [
+    {
+      "title": "Automatic Testplan Update: File-Locking Issue Investigation",
+      "detail": "Continued working on the Automatic Testplan Update functionality developed during Week 14. Mr. Amzari provided the source code for further debugging and testing. During testing, I discovered that the application was unable to overwrite the local destination file with the latest testplan from the production server during the first execution because the file was being used by another process. However, the file-copying operation succeeded during the second execution. I investigated the source code and identified that the XML file-loading operation appeared to lock the destination file. I also attempted to implement a retry mechanism with up to five file-copying attempts, but the issue remained unresolved. I reported the findings to Mr. Amzari for further investigation."
+    },
+    {
+      "title": "Automatic Testplan Update: Code Modification and Testing",
+      "detail": "ontinued debugging the Automatic Testplan Update functionality to resolve the file-locking issue. I discovered that the XML file-loading function did not properly release the file resource after completing its operation. I initially modified the function by adding resource disposal, which successfully allowed the latest testplan to be copied during the first execution. However, Mr. Amzari was concerned that modifying the shared function might affect other test classes. Therefore, I investigated how to access the required variable from TestExecutive.vb within frmApplicationOSA.vb and implemented an alternative solution to release the XML file resource before performing the file-copying operation. After conducting multiple debugging and testing sessions, I verified that the updated functionality worked as expected and submitted the code modifications and testing results to Mr. Amzari for review."
+    },
+    {
+      "title": "University Internship Report Preparation",
+      "detail": "As Mr. Amzari was on emergency leave on 31 December 2026 and the assigned code modifications had been completed, I was instructed to continue preparing my university internship report. I spent time updating and organizing the report to document my industrial training activities and experiences."
+    },
+    {
+      "title": "VB.NET Self-Learning",
+      "detail": "Utilized the available time on 31 December 2026 to improve my understanding of VB.NET programming. Reviewed Microsoft Learn documentation and other online learning resources to strengthen my programming knowledge and support future software development tasks."
+    },
+    {
+      "title": "1 January 2027 - New Year's Day Public Holiday",
+      "detail": "Did not attend work on 1 January 2027 due to the New Year's Day public holiday."
+    }
+  ],
+  "outcomes": "- Improved understanding of file handling and resource management in VB.NET.\n- Gained experience identifying and resolving file-locking issues during XML file-loading operations.\n- Learned the importance of properly releasing file resources to prevent file access conflicts.\n- Gained experience accessing variables across different VB.NET classes.\n- Improved understanding of how modifications to shared functions may affect other test classes.\n- Enhanced debugging, troubleshooting, and software testing skills.\n- Strengthened independent learning skills through VB.NET technical documentation.",
+  "photos": [
+    {
+      "f": "week-15-myavgleh0.jpg",
+      "v": 1798679713625,
+      "caption": "File-locking error encountered during the first execution of the Automatic Testplan Update functionality."
+    }
+  ]
+}
