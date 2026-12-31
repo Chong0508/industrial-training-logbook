@@ -4,11 +4,11 @@
     "Matric no.": "298767",
     "Programme": "Bachelor of Information Technology with Honours (Major in Software Engineering)",
     "University": "Universiti Utara Malaysia",
-    "Hand-phone": "010-3090346",
+    "Contact No": "010-3090346",
     "Email": "mk.chong5@gmail.com",
-    "Faculty supervisor": "Dr. Baharudin Bin Osman",
-    "Faculty supervisor phone": "012-5104950",
-    "Faculty supervisor email": "bahaosman@uum.edu.my"
+    "Faculty Supervisor": "Dr. Baharudin Bin Osman",
+    "Faculty Supervisor Contact No": "012-5104950",
+    "Faculty Supervisor Email": "bahaosman@uum.edu.my"
   },
   "company": {
     "Name": "Coherent Malaysia Sdn. Bhd.",
@@ -16,8 +16,8 @@
     "Department": "Test and Development Team",
     "Section": "Driver Development",
     "Supervisor": "Mr. Muhammad Amzari Bin Najmi",
-    "Supervisor phone": "013-4908416",
-    "Supervisor email": "amzari.najmi@coherent.com"
+    "Supervisor Contact No": "013-4908416",
+    "Supervisor Email": "amzari.najmi@coherent.com"
   },
   "start": "2026-09-21",
   "end": "2027-03-22"
